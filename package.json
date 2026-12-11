@@ -1,0 +1,14 @@
+{
+  "name": "habit-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Habit tracker PWA: login Google, sinkron Firebase, notifikasi push via Cloudflare Worker",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

@@ -1,0 +1,13 @@
+// Konfigurasi Cloudflare Worker. Biasanya tidak perlu diubah.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "habit-tracker",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  // Folder aplikasi yang disajikan ke browser
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Petugas notifikasi: jalan setiap menit
+  "triggers": { "crons": ["* * * * *"] },
+  // Log bisa dilihat di dashboard Cloudflare → Workers → habit-tracker → Logs
+  "observability": { "enabled": true }
+}

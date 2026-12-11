@@ -1,0 +1,20 @@
+rules_version = '2';
+// Aturan keamanan Firestore Habit Tracker
+// - Setiap akun hanya bisa membaca & menulis datanya sendiri (users/{uid}/...)
+// - Antrean notifikasi (pushQueue) hanya bisa ditulis/dihapus pemiliknya; dibaca oleh server (Cloudflare Worker)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /pushQueue/{id} {
+      allow get, delete: if signedIn() && id.matches(request.auth.uid + '_.+');
+      allow create, update: if signedIn()
+        && id.matches(request.auth.uid + '_.+')
+        && request.resource.data.uid == request.auth.uid;
+    }
+  }
+}
